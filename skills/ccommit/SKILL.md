@@ -1,11 +1,15 @@
 ---
 name: ccommit
 description: Write and create git commits that follow the ccommit rules (Conventional Commits v1.0.0, multi-line with a required body) from the currently staged changes. Use when the user asks to commit, write or suggest a commit message, "ccommit", make a conventional commit, or review whether a commit message is valid.
+license: MIT
+compatibility: Any agent harness that supports Agent Skills (SKILL.md) or can read this file as instructions. Requires git and a POSIX shell (sh) for the optional validator.
 ---
 
 # ccommit — Conventional Commit messages from staged changes
 
 This skill reproduces the behavior of the [ccommit](https://github.com/sabinm677/ccommit) CLI: read the staged diff, write a Conventional Commit message that passes ccommit's validator, show it, and commit only after confirmation.
+
+It is harness-agnostic: it works in any coding agent that can run shell commands (Claude Code, Codex, OpenCode, pi, Gemini CLI, Antigravity, Deep Code, and others). Paths below are relative to the directory that contains this `SKILL.md`, called `<skill-dir>`. If your harness cannot run commands, do the same steps by asking the user to run them and paste the output.
 
 ## Workflow
 
@@ -19,10 +23,10 @@ This skill reproduces the behavior of the [ccommit](https://github.com/sabinm677
    ```bash
    printf '%s\n' "$MSG" | sh <skill-dir>/scripts/validate-commit-msg.sh
    ```
-   If it fails, fix the message and validate again.
+   If it fails, fix the message and validate again. If `sh` is not available (e.g. plain Windows without Git Bash), check the message by hand against the "Final checklist".
 6. **Show the message** to the user under the heading `Generated commit message:`.
 7. **Confirm, then commit.**
-   - Default: ask `Create commit? [y/N]`. Commit only on an explicit yes.
+   - Default: ask `Create commit? [y/N]` in the chat (or with your harness's question/confirmation tool, if it has one). Commit only on an explicit yes.
    - The user asked to "just commit", "commit without asking", or `--yes`/`-y`: commit without asking.
    - The user asked to only "show", "suggest", or `--show`/`-s`: never commit.
    - The user supplied their own first line (`-m`/`--message "..."`): replace the header with that text verbatim and keep the generated body.

@@ -1,7 +1,6 @@
 ---
 name: ccommit
 description: Write and create git commits that follow the ccommit rules (Conventional Commits v1.0.0, multi-line with a required body) from the currently staged changes. Use when the user asks to commit, write or suggest a commit message, "ccommit", make a conventional commit, or review whether a commit message is valid.
-license: MIT
 compatibility: Any agent harness that supports Agent Skills (SKILL.md) or can read this file as instructions. Requires git and a POSIX shell (sh) for the optional validator.
 ---
 
